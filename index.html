@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121218" />
+    <meta
+      name="description"
+      content="Agent Trace Studio — visualize, replay, debug and compare LLM agent runs: every thought, tool call and result, with timing, tokens and cost."
+    />
+    <meta property="og:title" content="Agent Trace Studio" />
+    <meta
+      property="og:description"
+      content="Visualize, replay, debug and compare Claude agent runs."
+    />
+    <title>Agent Trace Studio</title>
+    <script>
+      // Apply the persisted theme before first paint to avoid a flash.
+      try {
+        var s = JSON.parse(localStorage.getItem('ats:ui:v1') || '{}')
+        var theme = (s.state && s.state.theme) || 'dark'
+        document.documentElement.classList.toggle('dark', theme === 'dark')
+        document.documentElement.style.colorScheme = theme
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Agent Trace Studio needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
