@@ -29,9 +29,24 @@ test.describe('graph view', () => {
     await expect.poll(async () => active.count(), { timeout: 15_000 }).toBeGreaterThan(before + 5)
     await page.keyboard.press('Space') // pause
 
-    // Clicking an active node in view selects it in the inspector.
+    // Let the follow camera settle.
+    const viewport = canvas.locator('.react-flow__viewport')
+    let last = ''
+    await expect
+      .poll(async () => {
+        const t = (await viewport.getAttribute('style')) ?? ''
+        const settled = t === last
+        last = t
+        return settled
+      })
+      .toBe(true)
+
+    // Clicking an active node in view (not under a floating panel) selects it.
     const id = await canvas.evaluate((el) => {
       const box = el.getBoundingClientRect()
+      const panels = [...el.querySelectorAll('.react-flow__panel, .react-flow__minimap')].map((p) =>
+        p.getBoundingClientRect(),
+      )
       const nodes = [...el.querySelectorAll('[data-testid="graph-node"]')]
       const inView = nodes.filter((n) => {
         const r = n.getBoundingClientRect()
@@ -41,7 +56,10 @@ test.describe('graph view', () => {
           r.left >= box.left &&
           r.right <= box.right &&
           r.top >= box.top &&
-          r.bottom <= box.bottom
+          r.bottom <= box.bottom &&
+          panels.every(
+            (p) => r.right < p.left || r.left > p.right || r.bottom < p.top || r.top > p.bottom,
+          )
         )
       })
       return inView[0]?.getAttribute('data-step-id') ?? null

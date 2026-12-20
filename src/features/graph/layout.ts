@@ -25,6 +25,9 @@ export const PAIR_GAP = 26
 export const LANE_PAD_TOP = 40
 export const LANE_PAD_BOTTOM = 18
 export const MARGIN_X = 80
+/** Extra room before a step that follows a long idle wait (shows the wait label). */
+export const IDLE_EXTRA = 56
+export const IDLE_MS = 2000
 export const SPAWN_SHIFT = NODE_W / 2 + 40
 export const REGION_PAD_X = 14
 export const REGION_INSET_Y = 8
@@ -233,6 +236,9 @@ export function layoutTrace(input: readonly Step[]): GraphLayout {
     if (prev && step.kind === 'tool_result' && pairOf.get(step.id) === prev.id) {
       x = Math.max(prev.x + prev.width + PAIR_GAP, floorX)
     }
+    if (prev && step.startMs - stepEndMs(prev.step) >= IDLE_MS) {
+      x = Math.max(x, prev.x + prev.width + GAP + IDLE_EXTRA)
+    }
     const parent = step.parentId ? nodeById.get(step.parentId) : undefined
     if (parent && parent.lane !== lane) x = Math.max(x, parent.x + SPAWN_SHIFT)
 
@@ -393,7 +399,7 @@ export function layoutTrace(input: readonly Step[]): GraphLayout {
       const isPair = pairOf.get(a.id) === b.id && a.step.kind === 'tool_call'
       const idle = b.step.startMs - stepEndMs(a.step)
       const label =
-        !isPair && bx - ax > GAP * 3 && idle >= 1000
+        !isPair && (idle >= IDLE_MS || (bx - ax > GAP * 3 && idle >= 1000))
           ? { text: `idle ${formatGap(idle)}`, x: (ax + bx) / 2, y: midY(a) }
           : undefined
       addEdge(isPair ? 'pair' : 'flow', a, b, geo, label)
