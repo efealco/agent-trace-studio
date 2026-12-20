@@ -1,0 +1,412 @@
+/*
+ * Graph view styles. React Flow's base.css provides structure only; everything visual
+ * is themed from the studio's design tokens (see src/styles/index.css). All motion is
+ * transform/opacity based so it stays on the compositor.
+ */
+
+.ats-graph {
+  --g-edge: color-mix(in oklch, var(--fg) 22%, transparent);
+  --g-edge-future: color-mix(in oklch, var(--fg) 9%, transparent);
+  --g-edge-active: var(--accent);
+  --g-lane-a: color-mix(in oklch, var(--fg) 1.8%, transparent);
+  --g-lane-b: transparent;
+  --g-node-bg: var(--bg-elevated);
+  --g-dot: color-mix(in oklch, var(--fg) 11%, transparent);
+  --xy-background-color: transparent;
+}
+
+.ats-graph .react-flow__pane {
+  cursor: grab;
+}
+.ats-graph .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+.ats-graph .react-flow__node {
+  cursor: default;
+}
+.ats-graph .react-flow__node-step {
+  cursor: pointer;
+}
+.ats-graph .react-flow__node-lane,
+.ats-graph .react-flow__node-region {
+  pointer-events: none !important;
+}
+.ats-graph .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+}
+.ats-graph .react-flow__attribution {
+  display: none;
+}
+
+/* ------------------------------------------------------------- lanes */
+
+.g-lane {
+  height: 100%;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  background: var(--g-lane-b);
+}
+.g-lane[data-alt='true'] {
+  background: var(--g-lane-a);
+}
+
+/* ------------------------------------------------------------ regions */
+
+.g-region {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 18px;
+  border: 1px dashed color-mix(in oklch, var(--kind-subagent) 45%, transparent);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--kind-subagent) 9%, transparent),
+      color-mix(in oklch, var(--kind-subagent) 3%, transparent) 60%
+    ),
+    transparent;
+  transition:
+    opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease;
+}
+.g-region[data-state='future'] {
+  opacity: 0.35;
+  border-color: color-mix(in oklch, var(--fg) 14%, transparent);
+  background: transparent;
+}
+.g-region[data-state='running'] {
+  border-style: solid;
+  border-color: color-mix(in oklch, var(--kind-subagent) 60%, transparent);
+}
+.g-region[data-state='running']::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 32px -6px color-mix(in oklch, var(--kind-subagent) 55%, transparent);
+  animation: g-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.g-region[data-hl='true'] {
+  border-color: var(--kind-subagent);
+  border-style: solid;
+}
+.g-region-label {
+  position: absolute;
+  top: 9px;
+  right: 14px;
+  max-width: calc(100% - 28px);
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------------- nodes */
+
+.g-node {
+  --k: var(--kind-assistant);
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklch, var(--k) 30%, var(--line));
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--k) 9%, transparent),
+      color-mix(in oklch, var(--k) 2%, transparent) 55%
+    ),
+    var(--g-node-bg);
+  box-shadow:
+    0 1px 0 0 oklch(1 0 0 / 0.04) inset,
+    0 1px 2px hsl(var(--shadow-color) / 0.18),
+    0 6px 16px -6px hsl(var(--shadow-color) / 0.3);
+  transform: translateZ(0) scale(1);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+  outline: none;
+}
+.g-node::before {
+  /* kind accent bar */
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--k);
+  opacity: 0.9;
+}
+.g-node[data-gate='true'] {
+  border-style: dashed;
+  border-radius: 999px;
+}
+.g-node[data-gate='true']::before {
+  display: none;
+}
+.g-node[data-error='true'] {
+  border-color: color-mix(in oklch, var(--kind-error) 70%, transparent);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--kind-error) 7%, transparent) 0 6px,
+      transparent 6px 12px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--kind-error) 14%, transparent),
+      transparent 70%
+    ),
+    var(--g-node-bg);
+}
+
+/* Future steps: ghosted outlines. */
+.g-node[data-state='future'] {
+  opacity: 0.28;
+  transform: translateZ(0) scale(0.965);
+  border-style: dashed;
+  border-color: color-mix(in oklch, var(--fg) 22%, transparent);
+  background: transparent;
+  box-shadow: none;
+}
+.g-node[data-state='future']::before {
+  background: color-mix(in oklch, var(--fg) 30%, transparent);
+}
+.g-node[data-state='future']:hover {
+  opacity: 0.55;
+}
+
+/* Glow layer (opacity-animated pseudo element: compositor only). */
+.g-node::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 1.5px var(--k),
+    0 0 28px 2px color-mix(in oklch, var(--k) 45%, transparent),
+    0 0 64px 6px color-mix(in oklch, var(--k) 18%, transparent);
+  transition: opacity 300ms ease;
+}
+.g-node[data-state='current']::after {
+  opacity: 1;
+  animation: g-glow 1.9s ease-in-out infinite;
+}
+.g-node[data-running='true']:not([data-state='current'])::after {
+  opacity: 0.55;
+  animation: g-glow 1.9s ease-in-out infinite;
+}
+.g-node[data-selected='true'] {
+  border-color: var(--k);
+  transform: translateZ(0) scale(1.015);
+}
+.g-node[data-selected='true']:not([data-state='current'])::after {
+  opacity: 0.85;
+  box-shadow:
+    0 0 0 2px var(--k),
+    0 0 20px 0 color-mix(in oklch, var(--k) 35%, transparent);
+}
+.g-node[data-hl='self'],
+.g-node[data-hl='related'] {
+  border-color: var(--k);
+}
+.g-node[data-hl='related'][data-state='future'],
+.g-node[data-hl='self'][data-state='future'] {
+  opacity: 0.6;
+}
+
+/* Hover focus: dim everything that is not related to the hovered step. */
+.ats-graph[data-hovering='true'] .g-node:not([data-hl]) {
+  opacity: 0.42;
+}
+.ats-graph[data-hovering='true'] .g-node[data-state='future']:not([data-hl]) {
+  opacity: 0.16;
+}
+.ats-graph[data-hovering='true'] .g-edge:not([data-hl='true']) {
+  opacity: 0.35;
+}
+
+/* "Just arrived" ping. */
+.g-node[data-state='current'] .g-ping {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--k);
+  animation: g-ping 900ms cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+  pointer-events: none;
+}
+
+.g-progress {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in oklch, var(--k) 16%, transparent);
+}
+.g-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--k);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* -------------------------------------------------------------- edges */
+
+.g-edge {
+  transition: opacity 250ms ease;
+}
+.g-edge path {
+  fill: none;
+}
+.g-edge-base {
+  stroke: var(--g-edge);
+  stroke-width: 1.6;
+  transition:
+    stroke 300ms ease,
+    stroke-width 300ms ease,
+    opacity 300ms ease;
+}
+.g-edge[data-state='future'] .g-edge-base {
+  stroke: var(--g-edge-future);
+  stroke-dasharray: 3 5;
+}
+.g-edge[data-kind='pair'] .g-edge-base {
+  stroke: color-mix(in oklch, var(--kind-tool_call) 55%, transparent);
+}
+.g-edge[data-kind='spawn'] .g-edge-base,
+.g-edge[data-kind='join'] .g-edge-base {
+  stroke: color-mix(in oklch, var(--kind-subagent) 60%, transparent);
+  stroke-width: 1.8;
+}
+.g-edge[data-kind='join'] .g-edge-base {
+  stroke-dasharray: 6 4;
+}
+.g-edge[data-idle='true'] .g-edge-base {
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.g-edge[data-state='future'][data-kind] .g-edge-base {
+  stroke: var(--g-edge-future);
+}
+.g-edge[data-state='active'] .g-edge-base,
+.g-edge[data-hl='true'] .g-edge-base {
+  stroke: var(--g-c, var(--g-edge-active));
+  stroke-width: 2.2;
+  stroke-dasharray: none;
+}
+.g-edge-flow {
+  stroke: var(--g-c, var(--g-edge-active));
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 14;
+  animation: g-dash 0.9s linear infinite;
+  filter: drop-shadow(0 0 4px var(--g-c, var(--g-edge-active)));
+}
+.g-edge-pulse {
+  fill: var(--g-c, var(--g-edge-active));
+  filter: drop-shadow(0 0 6px var(--g-c, var(--g-edge-active)));
+}
+.g-edge-pulse-core {
+  fill: white;
+}
+.g-edge-label {
+  font:
+    500 10.5px/1 var(--font-mono),
+    monospace;
+  fill: var(--subtle);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.g-edge[data-state='future'] .g-edge-label {
+  opacity: 0.4;
+}
+
+/* ------------------------------------------------------------ minimap */
+
+.ats-graph .react-flow__minimap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: color-mix(in oklch, var(--bg-elevated) 82%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 12px -2px hsl(var(--shadow-color) / 0.25),
+    0 16px 40px -8px hsl(var(--shadow-color) / 0.3);
+}
+.ats-graph .react-flow__minimap-mask {
+  fill: color-mix(in oklch, var(--bg) 62%, transparent);
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+/* ---------------------------------------------------------- keyframes */
+
+@keyframes g-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes g-breathe {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes g-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.14, 1.4);
+  }
+}
+@keyframes g-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-edge-flow,
+  .g-node::after,
+  .g-region::after {
+    animation: none !important;
+  }
+  .g-node[data-state='current'] .g-ping {
+    display: none;
+  }
+}
