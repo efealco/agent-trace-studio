@@ -19,9 +19,11 @@ import { InspectorPanel } from './shell/InspectorPanel'
 import { CommandPalette } from './shell/CommandPalette'
 import { ShortcutsDialog } from './shell/ShortcutsDialog'
 import { ImportDialog } from './shell/ImportDialog'
+import { useSharedTraceImport } from '@/features/live'
 
 export default function Studio() {
   const { traceId, viewId, setTrace, setView } = useStudioUrl()
+  useSharedTraceImport((t) => setTrace(t.id))
   const library = useTraceLibrary()
   const trace = library.getTrace(traceId)
   const loadTrace = usePlaybackStore((s) => s.loadTrace)

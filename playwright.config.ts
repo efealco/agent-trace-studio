@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 import { existsSync } from 'node:fs'
 
-const PORT = 4173
+const PORT = Number(process.env.PW_PORT ?? 4173)
 const BASE = '/agent-trace-studio/'
 
 // Use the preinstalled Chromium when the bundled browser for this Playwright version is missing.

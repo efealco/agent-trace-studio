@@ -71,6 +71,7 @@ Use one entry per request:
 - **Why:** parallel workstreams on one machine collide on port 4173 (and `reuseExistingServer`
   can silently test another branch's build).
 - **Workaround in place:** none committed; verified locally with an untracked config copy.
+
 ## graph — Playwright e2e port collides between parallel worktrees
 
 - **Where:** `playwright.config.ts`
