@@ -102,7 +102,7 @@ export function fitLaneHeight(
   collapsed: ReadonlySet<string>,
   availableHeight: number,
   min = LANE_H,
-  max = 34,
+  max = 40,
 ): number {
   if (availableHeight <= 0) return min
   const base = buildLayout(steps, collapsed, 1)

@@ -42,7 +42,7 @@ describe('buildLayout', () => {
   })
   it('fits lane height to the available space within bounds', () => {
     expect(fitLaneHeight(steps, new Set(), 10)).toBe(22)
-    expect(fitLaneHeight(steps, new Set(), 10_000)).toBe(34)
+    expect(fitLaneHeight(steps, new Set(), 10_000)).toBe(40)
     expect(fitLaneHeight(steps, new Set(), 120)).toBeGreaterThanOrEqual(22)
   })
 })

@@ -18,4 +18,39 @@ Use one entry per request:
 
 ---
 
-_No requests yet._
+## timeline / analytics / compare — `useElementSize` hook
+
+- **Where:** `src/lib/useElementSize.ts` (new)
+- **What:** `useElementSize(ref): { width, height }` backed by `ResizeObserver` (no re-render when the
+  size is unchanged).
+- **Why:** every SVG chart and the timeline need their container size; other views (graph, live)
+  likely do too.
+- **Workaround in place:** `src/features/timeline/useElementSize.ts`, also imported by analytics
+  and compare.
+
+## compare — second trace in the URL
+
+- **Where:** `src/app/useStudioUrl.ts`
+- **What:** an optional `vs` search param (`/studio?trace=a&view=compare&vs=b`) with
+  `compareId` / `setCompare` exposed by the hook.
+- **Why:** makes comparisons shareable and survives reloads.
+- **Workaround in place:** the chosen trace is kept in `sessionStorage` (`ats:compare-with`).
+
+## analytics / compare — shared chart primitives
+
+- **Where:** `src/design/charts/` (new), or keep feature-local
+- **What:** promote `ChartCard` (titled card with a data-table toggle), `ChartLegend`,
+  `ChartTooltip`, `LineChart` (step-after series + playback cursor) and the `niceTicks` /
+  `formatMsShort` scale helpers.
+- **Why:** compare reuses them from `src/features/analytics/`; a shared home avoids
+  cross-feature imports.
+- **Workaround in place:** `src/features/compare` imports from `src/features/analytics/charts`
+  (same owner).
+
+## timeline — `stepKindMeta` text-on-fill color
+
+- **Where:** `src/design/tokens.ts`, `src/styles/index.css`
+- **What:** a `--kind-fg` token for text drawn on solid kind fills (white in light theme, near
+  black in dark).
+- **Why:** labels inside timeline bars.
+- **Workaround in place:** the timeline sets a local `--tl-bar-text` variable per theme.
