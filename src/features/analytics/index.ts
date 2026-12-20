@@ -8,6 +8,5 @@ export const analyticsView = defineView({
   label: 'Analytics',
   icon: ChartNoAxesCombined,
   description: 'Token, cost and latency breakdowns',
-  badge: 'Soon',
   component: lazy(() => import('./AnalyticsView')),
 })

@@ -9,6 +9,5 @@ export const timelineView = defineView({
   icon: GanttChart,
   description:
     'A Gantt-style timeline with one lane per agent, showing parallel work, latency and idle gaps at a glance',
-  badge: 'Soon',
   component: lazy(() => import('./TimelineView')),
 })

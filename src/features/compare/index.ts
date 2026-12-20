@@ -8,6 +8,5 @@ export const compareView = defineView({
   label: 'Compare',
   icon: GitCompareArrows,
   description: 'Diff two runs side by side',
-  badge: 'Soon',
   component: lazy(() => import('./CompareView')),
 })
