@@ -27,6 +27,6 @@ export function log(d0: number, d1: number, r0: number, r1: number) {
 /** Compact latency label for axis ticks: 50ms, 1s, 2.5s, 1m. */
 export function formatMsShort(ms: number): string {
   if (ms < 1000) return `${Math.round(ms)}ms`
-  if (ms < 60_000) return `${Number((ms / 1000).toFixed(1))}s`
+  if (ms < 120_000) return `${Number((ms / 1000).toFixed(1))}s`
   return `${Number((ms / 60_000).toFixed(1))}m`
 }

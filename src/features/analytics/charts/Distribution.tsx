@@ -116,7 +116,7 @@ export function BoxPlot({ tools, label }: { tools: ToolMetrics[]; label: string 
   const hi = Math.max(...all, 10)
   const d0 = 10 ** Math.floor(Math.log10(lo))
   const d1 = 10 ** Math.ceil(Math.log10(hi))
-  const innerW = Math.max(10, width - LABEL_W - 8)
+  const innerW = Math.max(10, width - LABEL_W - 22)
   const x = log(d0, d1, 0, innerW)
   const ticks = useMemo(() => {
     const out: number[] = []
@@ -136,7 +136,7 @@ export function BoxPlot({ tools, label }: { tools: ToolMetrics[]; label: string 
                 <text
                   x={x(t)}
                   y={rows.length * ROW_H + 14}
-                  textAnchor="middle"
+                  textAnchor={t === d1 ? 'end' : 'middle'}
                   className="font-mono text-[10px]"
                   fill="var(--subtle)"
                 >
@@ -167,33 +167,37 @@ export function BoxPlot({ tools, label }: { tools: ToolMetrics[]; label: string 
                 >
                   {t.name.length > 16 ? `${t.name.slice(0, 15)}…` : t.name}
                 </text>
-                <line
-                  x1={X(s.min)}
-                  x2={X(s.max)}
-                  y1={cy}
-                  y2={cy}
-                  stroke="var(--muted)"
-                  strokeOpacity={0.6}
-                />
-                <rect
-                  x={X(s.q1)}
-                  y={cy - 7}
-                  width={Math.max(2, X(s.q3) - X(s.q1))}
-                  height={14}
-                  rx={3}
-                  fill="var(--kind-tool_call)"
-                  fillOpacity={0.22}
-                  stroke="var(--kind-tool_call)"
-                  strokeOpacity={0.7}
-                />
-                <line
-                  x1={X(s.median)}
-                  x2={X(s.median)}
-                  y1={cy - 7}
-                  y2={cy + 7}
-                  stroke="var(--kind-tool_call)"
-                  strokeWidth={2}
-                />
+                {t.latencies.length >= 3 && (
+                  <>
+                    <line
+                      x1={X(s.min)}
+                      x2={X(s.max)}
+                      y1={cy}
+                      y2={cy}
+                      stroke="var(--muted)"
+                      strokeOpacity={0.6}
+                    />
+                    <rect
+                      x={X(s.q1)}
+                      y={cy - 7}
+                      width={Math.max(2, X(s.q3) - X(s.q1))}
+                      height={14}
+                      rx={3}
+                      fill="var(--kind-tool_call)"
+                      fillOpacity={0.22}
+                      stroke="var(--kind-tool_call)"
+                      strokeOpacity={0.7}
+                    />
+                    <line
+                      x1={X(s.median)}
+                      x2={X(s.median)}
+                      y1={cy - 7}
+                      y2={cy + 7}
+                      stroke="var(--kind-tool_call)"
+                      strokeWidth={2}
+                    />
+                  </>
+                )}
                 {t.latencies.map((v, j) => (
                   <circle
                     key={j}

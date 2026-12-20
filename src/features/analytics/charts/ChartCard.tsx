@@ -68,7 +68,7 @@ export function ChartCard({
         </div>
       </header>
       {legend && !showTable && <div className="px-4 pb-1">{legend}</div>}
-      <div className="min-h-0 flex-1 px-4 pb-4">
+      <div className="flex min-h-0 flex-1 flex-col px-4 pb-4">
         <AnimatePresence mode="wait" initial={false}>
           {showTable && table ? (
             <motion.div
@@ -119,6 +119,7 @@ export function ChartCard({
           ) : (
             <motion.div
               key="chart"
+              className="flex min-h-0 flex-1 flex-col"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

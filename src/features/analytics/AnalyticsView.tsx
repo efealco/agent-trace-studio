@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -112,12 +112,13 @@ function Kpi({
         {value}
       </span>
       {children}
-      {hint && <span className="truncate text-[11px] text-subtle">{hint}</span>}
+      {hint && <span className="line-clamp-2 text-[11px] leading-snug text-subtle">{hint}</span>}
     </motion.div>
   )
 }
 
 function Meter({ ratio, color, label }: { ratio: number; color: string; label: string }) {
+  const reduceMotion = useReducedMotion()
   return (
     <div
       className="h-1.5 overflow-hidden rounded-full bg-surface-2"
@@ -130,7 +131,7 @@ function Meter({ ratio, color, label }: { ratio: number; color: string; label: s
       <motion.div
         className="h-full rounded-full"
         style={{ background: color }}
-        initial={{ width: 0 }}
+        initial={reduceMotion ? false : { width: 0 }}
         animate={{ width: `${Math.min(1, Math.max(0, ratio)) * 100}%` }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       />
@@ -340,6 +341,7 @@ function CumulativeCard({ timeline }: { timeline: Timeline }) {
         label={`${series.label} over time, reaching ${format(series.points[series.points.length - 1]?.v ?? 0)} after ${formatDuration(timeline.durationMs)}`}
         height={220}
         playbackCursor
+        fill
       />
     </ChartCard>
   )
@@ -460,6 +462,7 @@ function TopStepsCard({
   by: 'duration' | 'cost'
   index: number
 }) {
+  const reduceMotion = useReducedMotion()
   const ranked = useMemo(() => topSteps(timeline, by, 6), [timeline, by])
   const selectedId = usePlaybackStore((s) => s.selectedStepId)
   const selectStep = usePlaybackStore((s) => s.selectStep)
@@ -502,7 +505,7 @@ function TopStepsCard({
                   <motion.span
                     className="block h-full rounded-full"
                     style={{ background: color }}
-                    initial={{ width: 0 }}
+                    initial={reduceMotion ? false : { width: 0 }}
                     animate={{ width: `${(value / max) * 100}%` }}
                     transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   />

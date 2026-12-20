@@ -1,5 +1,6 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { usePlaybackStore } from '@/core/playback/store'
+import { cn } from '@/lib/cn'
 import { formatClock } from '@/design'
 import { useElementSize } from '@/features/timeline/useElementSize'
 import { formatTick, niceTickStep, ticksBetween } from '@/features/timeline/ticks'
@@ -40,9 +41,10 @@ export function LineChart({
   xMax,
   format,
   label,
-  height = 180,
+  height: minHeight = 180,
   area = true,
   playbackCursor = false,
+  fill = false,
 }: {
   series: LineSeries[]
   xMax: number
@@ -52,9 +54,12 @@ export function LineChart({
   area?: boolean
   /** Draw the playback position (only meaningful for the loaded trace). */
   playbackCursor?: boolean
+  /** Grow to the parent's height (with `height` as the minimum). */
+  fill?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const { width } = useElementSize(ref)
+  const { width, height: measured } = useElementSize(ref)
+  const height = fill ? Math.max(minHeight, Math.floor(measured)) : minHeight
   const gradId = useId()
   const [hoverT, setHoverT] = useState<number | null>(null)
   const yMax = Math.max(0, ...series.flatMap((s) => s.points.map((p) => p.v)))
@@ -74,7 +79,11 @@ export function LineChart({
   }
 
   return (
-    <div ref={ref} className="relative w-full" style={{ height }}>
+    <div
+      ref={ref}
+      className={cn('relative w-full', fill && 'min-h-0 flex-1')}
+      style={{ minHeight, height: fill ? undefined : minHeight }}
+    >
       {width > 0 && (
         <svg
           width={width}

@@ -127,7 +127,8 @@ describe('scales', () => {
     expect(niceTicks(0)).toEqual([0, 1])
     expect(formatMsShort(40)).toBe('40ms')
     expect(formatMsShort(2500)).toBe('2.5s')
-    expect(formatMsShort(90_000)).toBe('1.5m')
+    expect(formatMsShort(100_000)).toBe('100s')
+    expect(formatMsShort(150_000)).toBe('2.5m')
   })
 })
 
