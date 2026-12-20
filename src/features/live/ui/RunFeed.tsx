@@ -157,8 +157,12 @@ const FeedItem = memo(function FeedItem({
       <>
         {header('Assistant')}
         <div className="px-3.5 pt-1.5 pb-3 text-[13.5px] leading-relaxed text-fg">
-          {step.content ? <Markdown>{step.content}</Markdown> : null}
-          {streaming && <Caret />}
+          {/* While streaming, a block-cursor glyph rides at the end of the markdown text. */}
+          {step.content ? (
+            <Markdown>{streaming ? `${step.content} ▍` : step.content}</Markdown>
+          ) : (
+            streaming && <Caret />
+          )}
         </div>
         {usageRow}
       </>,
