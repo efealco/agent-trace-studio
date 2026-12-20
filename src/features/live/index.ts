@@ -8,7 +8,9 @@ export const liveView = defineView({
   label: 'Live run',
   icon: Radio,
   description:
-    'Run a real Claude agent in your browser with your own API key and watch the trace stream in',
-  badge: 'Soon',
+    'Run a Claude agent in your browser (simulated demo or your own API key) and watch the trace stream in',
   component: lazy(() => import('./LiveView')),
 })
+
+/** Opens `#t=` share links. Shell integration: `useSharedTraceImport((t) => setTrace(t.id))`. */
+export { useSharedTraceImport } from './share/useSharedTraceImport'
