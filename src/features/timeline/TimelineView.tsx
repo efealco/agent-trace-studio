@@ -195,7 +195,8 @@ function TimelineChart({ timeline }: { timeline: Timeline }) {
         bw: root.width,
         bh: root.height,
       })
-      if (usePlaybackStore.getState().hoveredStepId !== id) usePlaybackStore.getState().hoverStep(id)
+      if (usePlaybackStore.getState().hoveredStepId !== id)
+        usePlaybackStore.getState().hoverStep(id)
     } else if (hover) {
       setHover(null)
       usePlaybackStore.getState().hoverStep(null)
@@ -398,7 +399,9 @@ function TimelineChart({ timeline }: { timeline: Timeline }) {
                       aria-hidden
                     />
                     <span className="flex min-w-0 flex-col">
-                      <span className="truncate text-[12.5px] font-medium text-fg">{row.agent}</span>
+                      <span className="truncate text-[12.5px] font-medium text-fg">
+                        {row.agent}
+                      </span>
                       {!row.collapsed && (
                         <span className="truncate text-[11px] text-subtle tabular-nums">
                           {row.steps.length} steps · {formatDuration(row.endMs - row.startMs)}

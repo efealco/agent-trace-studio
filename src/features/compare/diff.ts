@@ -99,8 +99,7 @@ export function diffCounts(rows: readonly DiffRow[]): Record<DiffType, number> {
 }
 
 export type DiffBlock =
-  | { kind: 'row'; row: DiffRow; index: number }
-  | { kind: 'collapsed'; start: number; count: number }
+  { kind: 'row'; row: DiffRow; index: number } | { kind: 'collapsed'; start: number; count: number }
 
 /**
  * Fold long runs of unchanged rows, keeping `context` rows around each difference

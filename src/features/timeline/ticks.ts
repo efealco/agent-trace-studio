@@ -15,7 +15,8 @@ export function niceTickStep(spanMs: number, widthPx: number, minPx = 90): numbe
 export function ticksBetween(startMs: number, endMs: number, step: number): number[] {
   const out: number[] = []
   const first = Math.ceil(startMs / step) * step
-  for (let t = first; t <= endMs + 1e-9 && out.length < 1000; t += step) out.push(Math.round(t * 1000) / 1000)
+  for (let t = first; t <= endMs + 1e-9 && out.length < 1000; t += step)
+    out.push(Math.round(t * 1000) / 1000)
   return out
 }
 

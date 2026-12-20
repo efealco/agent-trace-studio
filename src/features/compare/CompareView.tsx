@@ -35,6 +35,15 @@ import { LineChart } from '@/features/analytics/charts/LineChart'
 import { delta, diffCounts, diffSteps, foldRows, type DiffRow, type DiffType } from './diff'
 import { defaultCompareId } from './pick'
 
+const PICK_KEY = 'ats:compare-with'
+function readPicked(): string | null {
+  try {
+    return sessionStorage.getItem(PICK_KEY)
+  } catch {
+    return null
+  }
+}
+
 const A_COLOR = 'var(--accent)'
 const B_COLOR = 'var(--kind-subagent)'
 
@@ -42,7 +51,15 @@ export default function CompareView() {
   const timeline = usePlaybackStore((s) => s.timeline)
   const library = useTraceLibrary()
   const traces = useMemo(() => allTraces(library), [library])
-  const [picked, setPicked] = useState<string | null>(null)
+  const [picked, setPickedState] = useState<string | null>(readPicked)
+  const setPicked = (id: string) => {
+    setPickedState(id)
+    try {
+      sessionStorage.setItem(PICK_KEY, id)
+    } catch {
+      /* storage unavailable: keep in memory */
+    }
+  }
 
   if (!timeline) {
     return (
@@ -179,7 +196,10 @@ function Pickers({
           </div>
           <div className="truncate pr-5 text-[13px] font-medium text-fg">{b.title}</div>
         </div>
-        <ChevronDown className="pointer-events-none absolute right-3 size-4 text-subtle" aria-hidden />
+        <ChevronDown
+          className="pointer-events-none absolute right-3 size-4 text-subtle"
+          aria-hidden
+        />
         <select
           aria-label="Trace to compare with"
           value={b.id}
@@ -222,8 +242,14 @@ function DeltaCard({
       : d.verdict === 'better'
         ? 'text-kind-tool_result bg-kind-tool_result/12'
         : 'text-kind-error bg-kind-error/12'
-  const rel = d.ratio === null ? (d.diff === 0 ? '±0' : 'new') : `${d.ratio > 0 ? '+' : ''}${formatPercent(d.ratio)}`
-  const verdictText = d.verdict === 'same' ? 'no change' : d.verdict === 'better' ? 'lower in B' : 'higher in B'
+  const rel =
+    d.ratio === null
+      ? d.diff === 0
+        ? '±0'
+        : 'new'
+      : `${d.ratio > 0 ? '+' : ''}${formatPercent(d.ratio)}`
+  const verdictText =
+    d.verdict === 'same' ? 'no change' : d.verdict === 'better' ? 'lower in B' : 'higher in B'
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -233,7 +259,9 @@ function DeltaCard({
       data-testid={`delta-${label.toLowerCase().replace(/\s+/g, '-')}`}
     >
       <div className="flex items-center gap-2">
-        <span className="text-[10.5px] font-medium tracking-wider text-subtle uppercase">{label}</span>
+        <span className="text-[10.5px] font-medium tracking-wider text-subtle uppercase">
+          {label}
+        </span>
         <span
           className={cn(
             'ml-auto inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums',
@@ -252,7 +280,11 @@ function DeltaCard({
         ].map(([k, v, c]) => (
           <div key={k as string} className="min-w-0">
             <div className="flex items-center gap-1 text-[10px] text-subtle">
-              <span className="size-1.5 rounded-full" style={{ background: c as string }} aria-hidden />
+              <span
+                className="size-1.5 rounded-full"
+                style={{ background: c as string }}
+                aria-hidden
+              />
               {k}
             </div>
             <div className="truncate font-mono text-[15px] font-semibold text-fg tabular-nums">
@@ -296,7 +328,10 @@ function Deltas({ a, b }: { a: TraceMetrics; b: TraceMetrics }) {
 
 function CostCurves({ a, b }: { a: Timeline; b: Timeline }) {
   const [metric, setMetric] = useState<'cost' | 'tokens'>('cost')
-  const pick = metric === 'cost' ? (c: Timeline['cumulative'][number]) => c.cost.total : (c: Timeline['cumulative'][number]) => c.tokens
+  const pick =
+    metric === 'cost'
+      ? (c: Timeline['cumulative'][number]) => c.cost.total
+      : (c: Timeline['cumulative'][number]) => c.tokens
   const sa = cumulativeSeries(a, pick)
   const sb = cumulativeSeries(b, pick)
   const format = metric === 'cost' ? formatCost : (v: number) => formatNumber(v, { compact: true })
@@ -310,8 +345,18 @@ function CostCurves({ a, b }: { a: Timeline; b: Timeline }) {
       legend={
         <ChartLegend
           items={[
-            { label: `A · ${a.trace.title}`, color: A_COLOR, dashed: false, value: format(sa.at(-1)?.v ?? 0) },
-            { label: `B · ${b.trace.title}`, color: B_COLOR, dashed: true, value: format(sb.at(-1)?.v ?? 0) },
+            {
+              label: `A · ${a.trace.title}`,
+              color: A_COLOR,
+              dashed: false,
+              value: format(sa.at(-1)?.v ?? 0),
+            },
+            {
+              label: `B · ${b.trace.title}`,
+              color: B_COLOR,
+              dashed: true,
+              value: format(sb.at(-1)?.v ?? 0),
+            },
           ]}
         />
       }
@@ -353,12 +398,23 @@ function CostCurves({ a, b }: { a: Timeline; b: Timeline }) {
 
 /* ------------------------------------------------------------- Alignment */
 
-const TYPE_META: Record<DiffType, { label: string; mark: string; className: string; dot: string }> = {
-  same: { label: 'Same', mark: '=', className: 'text-subtle', dot: 'bg-subtle/60' },
-  changed: { label: 'Changed', mark: '~', className: 'text-kind-tool_call', dot: 'bg-kind-tool_call' },
-  removed: { label: 'Only in A', mark: '−', className: 'text-kind-error', dot: 'bg-kind-error' },
-  added: { label: 'Only in B', mark: '+', className: 'text-kind-tool_result', dot: 'bg-kind-tool_result' },
-}
+const TYPE_META: Record<DiffType, { label: string; mark: string; className: string; dot: string }> =
+  {
+    same: { label: 'Same', mark: '=', className: 'text-subtle', dot: 'bg-subtle/60' },
+    changed: {
+      label: 'Changed',
+      mark: '~',
+      className: 'text-kind-tool_call',
+      dot: 'bg-kind-tool_call',
+    },
+    removed: { label: 'Only in A', mark: '−', className: 'text-kind-error', dot: 'bg-kind-error' },
+    added: {
+      label: 'Only in B',
+      mark: '+',
+      className: 'text-kind-tool_result',
+      dot: 'bg-kind-tool_result',
+    },
+  }
 
 function Alignment({ rows, aTitle, bTitle }: { rows: DiffRow[]; aTitle: string; bTitle: string }) {
   const [onlyDiffs, setOnlyDiffs] = useState(false)
@@ -367,7 +423,9 @@ function Alignment({ rows, aTitle, bTitle }: { rows: DiffRow[]; aTitle: string; 
   const blocks = useMemo(
     () =>
       onlyDiffs
-        ? rows.flatMap((row, index) => (row.type === 'same' ? [] : [{ kind: 'row' as const, row, index }]))
+        ? rows.flatMap((row, index) =>
+            row.type === 'same' ? [] : [{ kind: 'row' as const, row, index }],
+          )
         : foldRows(rows, 2, expanded),
     [rows, onlyDiffs, expanded],
   )
@@ -380,7 +438,9 @@ function Alignment({ rows, aTitle, bTitle }: { rows: DiffRow[]; aTitle: string; 
       subtitle={`Steps aligned by kind and tool name (LCS) · ${formatPercent(similarity)} aligned`}
       index={3}
       testId="compare-alignment"
-      actions={<Toggle checked={onlyDiffs} onChange={setOnlyDiffs} label="Only differences" showLabel />}
+      actions={
+        <Toggle checked={onlyDiffs} onChange={setOnlyDiffs} label="Only differences" showLabel />
+      }
     >
       <ul className="mb-3 flex flex-wrap gap-1.5" aria-label="Diff summary">
         {(Object.keys(TYPE_META) as DiffType[]).map((t) => (
@@ -457,7 +517,9 @@ function Alignment({ rows, aTitle, bTitle }: { rows: DiffRow[]; aTitle: string; 
         </AnimatePresence>
       </ol>
       {blocks.length === 0 && (
-        <p className="py-8 text-center text-sm text-muted">The two runs have identical step sequences.</p>
+        <p className="py-8 text-center text-sm text-muted">
+          The two runs have identical step sequences.
+        </p>
       )}
     </ChartCard>
   )

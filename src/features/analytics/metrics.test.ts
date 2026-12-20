@@ -46,7 +46,8 @@ describe('logBins', () => {
     expect(bins[0]!.x0).toBeLessThanOrEqual(40)
     expect(bins[bins.length - 1]!.x1).toBeGreaterThan(14_500)
     expect(bins.reduce((a, b) => a + b.count, 0)).toBe(5)
-    for (const b of bins) expect([1, 2, 5]).toContain(Number((b.x0 / 10 ** Math.floor(Math.log10(b.x0))).toFixed(6)))
+    for (const b of bins)
+      expect([1, 2, 5]).toContain(Number((b.x0 / 10 ** Math.floor(Math.log10(b.x0))).toFixed(6)))
     expect(bins.find((b) => b.x0 === 1000)!.count).toBe(1)
   })
   it('handles empty input', () => {
@@ -139,20 +140,31 @@ describe('insights', () => {
     expect(r.retriesAfterRateLimit).toBe(1)
   })
 
+  it('pluralises retries', () => {
+    const tl = buildTimeline(sample('sample-failing-run-recovery'))
+    const ins = computeInsights(tl, computeMetrics(tl))
+    expect(ins.find((i) => i.id === 'retries')!.title).toBe('4 retries after failed tool calls')
+  })
+
   it('explains the failing run', () => {
     const tl = buildTimeline(sample('sample-failing-run-recovery'))
     const ins = computeInsights(tl, computeMetrics(tl))
     const ids = ins.map((i) => i.id)
     expect(ids).toEqual(expect.arrayContaining(['rate-limit', 'retries', 'errors', 'cache']))
     expect(ins[0]!.id).toBe('rate-limit')
-    expect(ins.find((i) => i.id === 'cache')!.title).toMatch(/^Prompt caching saved \$[\d.]+ \(\d+%\)$/)
-    for (let i = 1; i < ins.length; i++) expect(ins[i - 1]!.weight).toBeGreaterThanOrEqual(ins[i]!.weight)
+    expect(ins.find((i) => i.id === 'cache')!.title).toMatch(
+      /^Prompt caching saved \$[\d.]+ \(\d+%\)$/,
+    )
+    for (let i = 1; i < ins.length; i++)
+      expect(ins[i - 1]!.weight).toBeGreaterThanOrEqual(ins[i]!.weight)
   })
 
   it('reports wall-time share, parallelism and cheap models for the multi-agent run', () => {
     const tl = buildTimeline(sample('sample-multi-agent-orchestrator'))
     const ins = computeInsights(tl, computeMetrics(tl))
-    expect(ins.find((i) => i.id === 'top-tool')!.title).toMatch(/^bash accounts for \d+% of wall time$/)
+    expect(ins.find((i) => i.id === 'top-tool')!.title).toMatch(
+      /^bash accounts for \d+% of wall time$/,
+    )
     expect(ins.some((i) => i.id === 'parallel')).toBe(true)
     expect(ins.some((i) => i.id === 'cheap-model')).toBe(true)
     expect(ins.some((i) => i.id === 'no-errors')).toBe(true)
@@ -165,7 +177,13 @@ describe('insights', () => {
       usage: { inputTokens: 5000, outputTokens: 100, cacheReadTokens: 0, cacheWriteTokens: 0 },
     })
     const tl = buildTimeline(
-      b.build({ id: 't', title: 't', description: '', createdAt: '2026-01-01T00:00:00Z', tags: [] }),
+      b.build({
+        id: 't',
+        title: 't',
+        description: '',
+        createdAt: '2026-01-01T00:00:00Z',
+        tags: [],
+      }),
     )
     const ins = computeInsights(tl, computeMetrics(tl))
     expect(ins.some((i) => i.id === 'cache-low')).toBe(true)

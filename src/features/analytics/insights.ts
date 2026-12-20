@@ -79,7 +79,8 @@ export function detectRetries(steps: readonly Step[]): RetryInfo {
   return { retries, byTool, rateLimits, retriesAfterRateLimit, firstRetryId }
 }
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+const plural = (n: number, word: string) =>
+  `${n} ${n === 1 ? word : /[^aeiou]y$/.test(word) ? `${word.slice(0, -1)}ies` : `${word}s`}`
 
 /** Plain-language findings computed from the metrics. Sorted by importance. */
 export function computeInsights(timeline: Timeline, m: TraceMetrics): Insight[] {

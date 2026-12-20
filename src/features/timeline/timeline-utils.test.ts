@@ -14,7 +14,11 @@ const s = (id: string, agent: string, startMs: number, durationMs: number): Step
 
 describe('packLanes', () => {
   it('stacks overlapping steps and reuses free lanes', () => {
-    const { laneOf, lanes } = packLanes([s('a', 'x', 0, 100), s('b', 'x', 50, 100), s('c', 'x', 120, 10)])
+    const { laneOf, lanes } = packLanes([
+      s('a', 'x', 0, 100),
+      s('b', 'x', 50, 100),
+      s('c', 'x', 120, 10),
+    ])
     expect(lanes).toBe(2)
     expect(laneOf.get('a')).toBe(0)
     expect(laneOf.get('b')).toBe(1)
@@ -67,7 +71,10 @@ describe('ticks', () => {
     const c = clampWindow({ start: -500, end: 100 }, 1000)
     expect(c.start).toBeCloseTo(-20)
     expect(clampWindow({ start: 0, end: 1 }, 1000, 20).end).toBeCloseTo(20)
-    expect(clampWindow({ start: -Infinity, end: Infinity }, 1000)).toEqual({ start: -20, end: 1020 })
+    expect(clampWindow({ start: -Infinity, end: Infinity }, 1000)).toEqual({
+      start: -20,
+      end: 1020,
+    })
   })
   it('maps time to pixels and back', () => {
     const sc = makeScale({ start: 100, end: 1100 }, 500)

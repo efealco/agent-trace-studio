@@ -32,7 +32,9 @@ export function StepTooltip({
     const el = ref.current
     if (!el) return
     const r = el.getBoundingClientRect()
-    setSize((s) => (Math.abs(s.w - r.width) < 1 && Math.abs(s.h - r.height) < 1 ? s : { w: r.width, h: r.height }))
+    setSize((s) =>
+      Math.abs(s.w - r.width) < 1 && Math.abs(s.h - r.height) < 1 ? s : { w: r.width, h: r.height },
+    )
   }, [info.id])
   if (!step || i === undefined) return null
   const cost = timeline.stepCosts[i]?.total ?? 0
@@ -58,7 +60,9 @@ export function StepTooltip({
         <KindBadge step={step} />
         <span className="ml-auto truncate text-[11px] text-subtle">{step.agent}</span>
       </div>
-      <div className="mt-2 truncate font-mono text-[13px] font-medium text-fg">{stepTitle(step)}</div>
+      <div className="mt-2 truncate font-mono text-[13px] font-medium text-fg">
+        {stepTitle(step)}
+      </div>
       {summary && (
         <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-muted">{summary}</p>
       )}

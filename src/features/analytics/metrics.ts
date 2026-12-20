@@ -89,7 +89,8 @@ export function logBins(values: readonly number[], minEdge = 10): Bin[] {
     pow *= 10
   }
   const bins: Bin[] = []
-  for (let i = 0; i < edges.length - 1; i++) bins.push({ x0: edges[i]!, x1: edges[i + 1]!, count: 0 })
+  for (let i = 0; i < edges.length - 1; i++)
+    bins.push({ x0: edges[i]!, x1: edges[i + 1]!, count: 0 })
   for (const v of positive) {
     const b = bins.find((bin) => v >= bin.x0 && v < bin.x1) ?? bins[bins.length - 1]
     if (b) b.count++
@@ -169,8 +170,14 @@ export function computeMetrics(timeline: Timeline): TraceMetrics {
   let toolResults = 0
   let failed = 0
   let errorSteps = 0
-  const agents = new Map<string, AgentMetrics & { intervals: Interval[]; first: number; last: number }>()
-  const tools = new Map<string, { calls: number; errors: number; latencies: number[]; intervals: Interval[] }>()
+  const agents = new Map<
+    string,
+    AgentMetrics & { intervals: Interval[]; first: number; last: number }
+  >()
+  const tools = new Map<
+    string,
+    { calls: number; errors: number; latencies: number[]; intervals: Interval[] }
+  >()
   const models = new Map<string, { cost: number; steps: number }>()
   const toolIntervals: Interval[] = []
 
@@ -186,22 +193,20 @@ export function computeMetrics(timeline: Timeline): TraceMetrics {
       m.steps++
       models.set(model, m)
     }
-    const a =
-      agents.get(s.agent) ??
-      {
-        agent: s.agent,
-        steps: 0,
-        usage: { ...EMPTY_USAGE },
-        tokens: 0,
-        cost: 0,
-        spanMs: 0,
-        busyMs: 0,
-        toolCalls: 0,
-        errors: 0,
-        intervals: [],
-        first: Infinity,
-        last: -Infinity,
-      }
+    const a = agents.get(s.agent) ?? {
+      agent: s.agent,
+      steps: 0,
+      usage: { ...EMPTY_USAGE },
+      tokens: 0,
+      cost: 0,
+      spanMs: 0,
+      busyMs: 0,
+      toolCalls: 0,
+      errors: 0,
+      intervals: [],
+      first: Infinity,
+      last: -Infinity,
+    }
     a.steps++
     a.usage = addUsage(a.usage, s.usage)
     a.cost += c.total
@@ -213,7 +218,8 @@ export function computeMetrics(timeline: Timeline): TraceMetrics {
     agents.set(s.agent, a)
 
     if (s.kind === 'thinking') thinkingMs += s.durationMs
-    if (s.kind === 'thinking' || s.kind === 'assistant' || s.kind === 'tool_call') modelTimeMs += s.durationMs
+    if (s.kind === 'thinking' || s.kind === 'assistant' || s.kind === 'tool_call')
+      modelTimeMs += s.durationMs
     if (s.kind === 'tool_call') {
       toolCalls++
       const name = s.tool?.name ?? 'tool'

@@ -6,7 +6,15 @@ import { formatMsShort, linear, log, niceTicks } from '../scales'
 import { ChartTooltip } from './ChartCard'
 
 /** Latency histogram on logarithmic bins. */
-export function Histogram({ bins, label, height = 150 }: { bins: Bin[]; label: string; height?: number }) {
+export function Histogram({
+  bins,
+  label,
+  height = 150,
+}: {
+  bins: Bin[]
+  label: string
+  height?: number
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const { width } = useElementSize(ref)
   const [hover, setHover] = useState<number | null>(null)
@@ -26,7 +34,14 @@ export function Histogram({ bins, label, height = 150 }: { bins: Bin[]; label: s
             {yTicks.map((t) => (
               <g key={t}>
                 <line x1={0} x2={innerW} y1={y(t)} y2={y(t)} stroke="var(--line)" />
-                <text x={-6} y={y(t)} textAnchor="end" dominantBaseline="central" className="font-mono text-[10px]" fill="var(--subtle)">
+                <text
+                  x={-6}
+                  y={y(t)}
+                  textAnchor="end"
+                  dominantBaseline="central"
+                  className="font-mono text-[10px]"
+                  fill="var(--subtle)"
+                >
                   {t}
                 </text>
               </g>
@@ -34,7 +49,11 @@ export function Histogram({ bins, label, height = 150 }: { bins: Bin[]; label: s
             {bins.map((b, i) => {
               const h = innerH - y(b.count)
               return (
-                <g key={b.x0} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)}>
+                <g
+                  key={b.x0}
+                  onPointerEnter={() => setHover(i)}
+                  onPointerLeave={() => setHover(null)}
+                >
                   <rect x={i * bw} y={0} width={bw} height={innerH} fill="transparent" />
                   {b.count > 0 && (
                     <path
@@ -139,10 +158,23 @@ export function BoxPlot({ tools, label }: { tools: ToolMetrics[]; label: string 
                 className="transition-opacity"
               >
                 <rect x={0} y={i * ROW_H} width={width} height={ROW_H} fill="transparent" />
-                <text x={0} y={cy} dominantBaseline="central" className="font-mono text-[11px]" fill="var(--fg)">
+                <text
+                  x={0}
+                  y={cy}
+                  dominantBaseline="central"
+                  className="font-mono text-[11px]"
+                  fill="var(--fg)"
+                >
                   {t.name.length > 16 ? `${t.name.slice(0, 15)}…` : t.name}
                 </text>
-                <line x1={X(s.min)} x2={X(s.max)} y1={cy} y2={cy} stroke="var(--muted)" strokeOpacity={0.6} />
+                <line
+                  x1={X(s.min)}
+                  x2={X(s.max)}
+                  y1={cy}
+                  y2={cy}
+                  stroke="var(--muted)"
+                  strokeOpacity={0.6}
+                />
                 <rect
                   x={X(s.q1)}
                   y={cy - 7}
@@ -154,7 +186,14 @@ export function BoxPlot({ tools, label }: { tools: ToolMetrics[]; label: string 
                   stroke="var(--kind-tool_call)"
                   strokeOpacity={0.7}
                 />
-                <line x1={X(s.median)} x2={X(s.median)} y1={cy - 7} y2={cy + 7} stroke="var(--kind-tool_call)" strokeWidth={2} />
+                <line
+                  x1={X(s.median)}
+                  x2={X(s.median)}
+                  y1={cy - 7}
+                  y2={cy + 7}
+                  stroke="var(--kind-tool_call)"
+                  strokeWidth={2}
+                />
                 {t.latencies.map((v, j) => (
                   <circle
                     key={j}
@@ -171,13 +210,20 @@ export function BoxPlot({ tools, label }: { tools: ToolMetrics[]; label: string 
         </svg>
       )}
       {hover !== null && rows[hover] && (
-        <ChartTooltip x={LABEL_W + x(Math.max(rows[hover]!.stats.median, 5))} y={hover * ROW_H + ROW_H / 2} width={width}>
+        <ChartTooltip
+          x={LABEL_W + x(Math.max(rows[hover]!.stats.median, 5))}
+          y={hover * ROW_H + ROW_H / 2}
+          width={width}
+        >
           <div className="mb-1 font-mono font-medium text-fg">{rows[hover]!.name}</div>
           {(
             [
               ['Calls', String(rows[hover]!.latencies.length)],
               ['Median', formatDuration(rows[hover]!.stats.median)],
-              ['p25–p75', `${formatDuration(rows[hover]!.stats.q1)} – ${formatDuration(rows[hover]!.stats.q3)}`],
+              [
+                'p25–p75',
+                `${formatDuration(rows[hover]!.stats.q1)} – ${formatDuration(rows[hover]!.stats.q3)}`,
+              ],
               ['Max', formatDuration(rows[hover]!.stats.max)],
               ...(rows[hover]!.errors ? [['Failed', String(rows[hover]!.errors)]] : []),
             ] as [string, string][]

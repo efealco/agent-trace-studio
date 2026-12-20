@@ -71,7 +71,12 @@ export const Bars = memo(function Bars({
         const x1 = x(stepEndMs(s))
         const x2 = x(r.startMs)
         if (Math.abs(y1 - y2) < 1 && x2 - x1 < 6) continue // touching bars in the same lane
-        out.push({ key: `t-${s.id}`, d: curve(x1, y1, x2, y2), kind: 'tool', critical: isCrit(s.id, r.id) })
+        out.push({
+          key: `t-${s.id}`,
+          d: curve(x1, y1, x2, y2),
+          kind: 'tool',
+          critical: isCrit(s.id, r.id),
+        })
       }
       if (s.kind === 'subagent_start' && s.parentId) {
         const p = byId.get(s.parentId)

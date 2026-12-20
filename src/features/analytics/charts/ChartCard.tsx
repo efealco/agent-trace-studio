@@ -159,7 +159,9 @@ export function ChartLegend({
             <span className="size-2 rounded-[3px]" style={{ background: it.color }} aria-hidden />
           )}
           {it.label}
-          {it.value !== undefined && <span className="font-mono text-fg tabular-nums">{it.value}</span>}
+          {it.value !== undefined && (
+            <span className="font-mono text-fg tabular-nums">{it.value}</span>
+          )}
         </li>
       ))}
     </ul>

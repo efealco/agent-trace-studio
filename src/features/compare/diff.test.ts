@@ -31,7 +31,12 @@ describe('lcsAlign', () => {
 
 describe('diffSteps', () => {
   it('classifies same, changed, added and removed steps', () => {
-    const a = [st('s1', 'user'), st('s2', 'tool_call', 'search'), st('s3', 'tool_call', 'fetch'), st('s4', 'assistant')]
+    const a = [
+      st('s1', 'user'),
+      st('s2', 'tool_call', 'search'),
+      st('s3', 'tool_call', 'fetch'),
+      st('s4', 'assistant'),
+    ]
     const b = [
       st('s1', 'user'),
       st('s2', 'tool_call', 'search', { durationMs: 2000 }),
@@ -48,15 +53,19 @@ describe('diffSteps', () => {
     expect(stepKey(st('s1', 'thinking'))).toBe('thinking')
   })
   it('describes error, input and speed changes', () => {
-    const call = st('s1', 'tool_call', 'x', { tool: { name: 'x', input: { a: 1 }, isError: false } })
-    expect(describeChanges(call, { ...call, tool: { name: 'x', input: { a: 2 }, isError: false } })).toEqual([
-      'different input',
-    ])
+    const call = st('s1', 'tool_call', 'x', {
+      tool: { name: 'x', input: { a: 1 }, isError: false },
+    })
+    expect(
+      describeChanges(call, { ...call, tool: { name: 'x', input: { a: 2 }, isError: false } }),
+    ).toEqual(['different input'])
     const ok = st('s2', 'tool_result', 'x')
     const bad = { ...ok, tool: { name: 'x', isError: true } }
     expect(describeChanges(ok, bad)).toEqual(['now fails'])
     expect(describeChanges(bad, ok)).toEqual(['now succeeds'])
-    expect(describeChanges({ ...ok, durationMs: 3000 }, { ...ok, durationMs: 1000 })).toEqual(['3.0× faster'])
+    expect(describeChanges({ ...ok, durationMs: 3000 }, { ...ok, durationMs: 1000 })).toEqual([
+      '3.0× faster',
+    ])
     expect(describeChanges({ ...ok, durationMs: 100 }, { ...ok, durationMs: 300 })).toEqual([])
   })
   it('compares the failing run with the research run', () => {
@@ -70,7 +79,8 @@ describe('diffSteps', () => {
 })
 
 describe('foldRows', () => {
-  const same = (n: number) => Array.from({ length: n }, () => ({ type: 'same' as const, changes: [] }))
+  const same = (n: number) =>
+    Array.from({ length: n }, () => ({ type: 'same' as const, changes: [] }))
   it('folds long unchanged runs, keeping context around differences', () => {
     const rows = [...same(10), { type: 'added' as const, changes: [] }, ...same(10)]
     const blocks = foldRows(rows, 2)
@@ -106,7 +116,9 @@ describe('delta', () => {
 describe('defaultCompareId', () => {
   const traces = getSampleTraces()
   it('pairs the failing run with the research run', () => {
-    expect(defaultCompareId('sample-failing-run-recovery', traces)).toBe('sample-research-vector-dbs')
+    expect(defaultCompareId('sample-failing-run-recovery', traces)).toBe(
+      'sample-research-vector-dbs',
+    )
   })
   it('falls back to another trace', () => {
     expect(defaultCompareId('x', [{ id: 'x' }, { id: 'y' }])).toBe('y')

@@ -28,7 +28,8 @@ export function buildDependencies(input: readonly Step[]): DependencyGraph {
   const steps = sortSteps(input)
   const byId = new Map(steps.map((s) => [s.id, s]))
   const callByCallId = new Map<string, Step>()
-  for (const s of steps) if (s.kind === 'tool_call' && s.tool?.callId) callByCallId.set(s.tool.callId, s)
+  for (const s of steps)
+    if (s.kind === 'tool_call' && s.tool?.callId) callByCallId.set(s.tool.callId, s)
 
   // Last step of each subagent, keyed by the subagent_start id.
   const subagentEndByStart = new Map<string, Step>()
@@ -114,7 +115,10 @@ export interface CriticalPath {
   edges: [string, string][]
 }
 
-export function criticalPath(input: readonly Step[], graph = buildDependencies(input)): CriticalPath {
+export function criticalPath(
+  input: readonly Step[],
+  graph = buildDependencies(input),
+): CriticalPath {
   const empty: CriticalPath = { ids: [], set: new Set(), activeMs: 0, wallMs: 0, edges: [] }
   if (input.length === 0) return empty
   const byId = new Map(input.map((s) => [s.id, s]))

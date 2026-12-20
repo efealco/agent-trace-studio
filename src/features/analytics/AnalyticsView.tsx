@@ -34,7 +34,6 @@ import { BoxPlot, Histogram } from './charts/Distribution'
 import { formatMsShort } from './scales'
 import { TOKEN_SEGMENTS } from './tokens'
 
-
 const compactTokens = (n: number) => formatNumber(n, { compact: true })
 
 export default function AnalyticsView() {
@@ -100,7 +99,9 @@ function Kpi({
       transition={{ duration: 0.4, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
       className="flex min-w-0 flex-col gap-1 rounded-xl glass px-3.5 py-3"
     >
-      <span className="text-[10.5px] font-medium tracking-wider text-subtle uppercase">{label}</span>
+      <span className="text-[10.5px] font-medium tracking-wider text-subtle uppercase">
+        {label}
+      </span>
       <span
         className={cn(
           'truncate font-mono text-xl font-semibold tracking-tight text-fg tabular-nums',
@@ -217,9 +218,17 @@ function KpiRow({ m }: { m: TraceMetrics }) {
 /* -------------------------------------------------------------- Insights */
 
 const TONE: Record<InsightTone, { icon: typeof Info; className: string; label: string }> = {
-  good: { icon: CheckCircle2, className: 'text-kind-tool_result bg-kind-tool_result/12', label: 'Good' },
+  good: {
+    icon: CheckCircle2,
+    className: 'text-kind-tool_result bg-kind-tool_result/12',
+    label: 'Good',
+  },
   info: { icon: Info, className: 'text-kind-user bg-kind-user/12', label: 'Info' },
-  warn: { icon: AlertTriangle, className: 'text-kind-tool_call bg-kind-tool_call/12', label: 'Warning' },
+  warn: {
+    icon: AlertTriangle,
+    className: 'text-kind-tool_call bg-kind-tool_call/12',
+    label: 'Warning',
+  },
   bad: { icon: OctagonX, className: 'text-kind-error bg-kind-error/12', label: 'Problem' },
 }
 
@@ -240,12 +249,17 @@ function InsightsCard({ insights }: { insights: Insight[] }) {
           const body = (
             <>
               <span
-                className={cn('mt-px flex size-6 shrink-0 items-center justify-center rounded-md', tone.className)}
+                className={cn(
+                  'mt-px flex size-6 shrink-0 items-center justify-center rounded-md',
+                  tone.className,
+                )}
               >
                 <Icon className="size-3.5" aria-label={tone.label} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] leading-snug font-medium text-fg">{ins.title}</span>
+                <span className="block text-[13px] leading-snug font-medium text-fg">
+                  {ins.title}
+                </span>
                 {ins.detail && (
                   <span className="mt-0.5 block text-xs leading-snug text-muted">{ins.detail}</span>
                 )}
@@ -347,7 +361,9 @@ function AgentTokensCard({ m }: { m: TraceMetrics }) {
       subtitle="Input, output and prompt-cache tokens per agent, with step counts"
       index={3}
       testId="analytics-agents"
-      legend={<ChartLegend items={TOKEN_SEGMENTS.map((s) => ({ label: s.label, color: s.color }))} />}
+      legend={
+        <ChartLegend items={TOKEN_SEGMENTS.map((s) => ({ label: s.label, color: s.color }))} />
+      }
       table={{
         columns: ['Agent', 'Steps', 'Input', 'Output', 'Cache read', 'Cache write', 'Cost'],
         numeric: [1, 2, 3, 4, 5, 6],
@@ -420,10 +436,7 @@ function LatencyCard({ m }: { m: TraceMetrics }) {
     >
       <div className="pt-2">
         {mode === 'tool' ? (
-          <BoxPlot
-            tools={m.tools}
-            label={`Latency distribution for ${m.tools.length} tools`}
-          />
+          <BoxPlot tools={m.tools} label={`Latency distribution for ${m.tools.length} tools`} />
         ) : (
           <Histogram
             bins={bins}
@@ -438,7 +451,15 @@ function LatencyCard({ m }: { m: TraceMetrics }) {
 
 /* ------------------------------------------------------------- Top steps */
 
-function TopStepsCard({ timeline, by, index }: { timeline: Timeline; by: 'duration' | 'cost'; index: number }) {
+function TopStepsCard({
+  timeline,
+  by,
+  index,
+}: {
+  timeline: Timeline
+  by: 'duration' | 'cost'
+  index: number
+}) {
   const ranked = useMemo(() => topSteps(timeline, by, 6), [timeline, by])
   const selectedId = usePlaybackStore((s) => s.selectedStepId)
   const selectStep = usePlaybackStore((s) => s.selectStep)
@@ -452,7 +473,10 @@ function TopStepsCard({ timeline, by, index }: { timeline: Timeline; by: 'durati
       index={index}
       testId={by === 'duration' ? 'analytics-slowest' : 'analytics-expensive'}
     >
-      <ol className="flex flex-col gap-0.5" aria-label={by === 'duration' ? 'Slowest steps' : 'Most expensive steps'}>
+      <ol
+        className="flex flex-col gap-0.5"
+        aria-label={by === 'duration' ? 'Slowest steps' : 'Most expensive steps'}
+      >
         {ranked.map(({ step, value }) => (
           <li key={step.id}>
             <button
@@ -467,7 +491,9 @@ function TopStepsCard({ timeline, by, index }: { timeline: Timeline; by: 'durati
               <KindIcon step={step} size="sm" />
               <span className="min-w-0">
                 <span className="flex items-baseline gap-2">
-                  <span className="truncate font-mono text-[12.5px] text-fg">{stepTitle(step)}</span>
+                  <span className="truncate font-mono text-[12.5px] text-fg">
+                    {stepTitle(step)}
+                  </span>
                   <span className="truncate text-[11px] text-subtle">
                     {step.agent} · {formatClock(step.startMs)}
                   </span>

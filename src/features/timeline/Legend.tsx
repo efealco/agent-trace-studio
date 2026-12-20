@@ -45,44 +45,44 @@ export function Legend({
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div
-              className="flex flex-wrap items-start gap-x-6 gap-y-1.5 border-b border-line px-4 py-2.5"
-              data-testid="critical-path-legend"
-            >
-              <div className="flex items-center gap-2 text-xs font-medium text-fg">
-                <span className="flex size-5 items-center justify-center rounded-md bg-accent/15 text-accent">
-                  <Route className="size-3" aria-hidden />
-                </span>
-                Critical path
-                <span className="font-mono text-[11px] font-normal text-muted tabular-nums">
-                  {pathSteps.length} steps · {formatDuration(critical.wallMs)}
-                </span>
+            <div className="border-b border-line px-4 py-2.5" data-testid="critical-path-legend">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-medium text-fg">
+                  <span className="flex size-5 items-center justify-center rounded-md bg-accent/15 text-accent">
+                    <Route className="size-3" aria-hidden />
+                  </span>
+                  Critical path
+                  <span className="font-mono text-[11px] font-normal text-muted tabular-nums">
+                    {pathSteps.length} steps · {formatDuration(critical.wallMs)}
+                  </span>
+                </div>
+                {bottleneck && (
+                  <button
+                    type="button"
+                    onClick={() => usePlaybackStore.getState().selectStep(bottleneck.id)}
+                    className="ml-auto cursor-pointer rounded-md border border-accent/30 bg-accent/10 px-2 py-0.5 text-left text-xs text-fg focus-ring hover:bg-accent/15"
+                  >
+                    <span className="text-muted">Biggest bottleneck: </span>
+                    <span className="font-mono">{stepTitle(bottleneck)}</span>{' '}
+                    <span className="text-muted tabular-nums">
+                      {formatDuration(bottleneck.durationMs)}
+                    </span>
+                  </button>
+                )}
               </div>
-              <p className="max-w-xl flex-1 text-xs leading-relaxed text-muted">
-                The chain of dependent steps that decided when the run finished (each step waits for
-                the one before it, a tool result for its call, an orchestrator for its subagents).
-                Steps on it are busy {formatPercent(critical.activeMs / (critical.wallMs || 1))} of
-                the wall time; speeding up anything off the path won&apos;t finish the run sooner.
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                The chain of dependent steps that decided when the run finished: each step waits for
+                the previous one in its agent, a tool result for its call, an orchestrator for its
+                subagents. Steps on it are busy{' '}
+                {formatPercent(critical.activeMs / (critical.wallMs || 1))} of the wall time;
+                speeding up anything off the path won&apos;t finish the run sooner.
                 {route.length > 1 && (
                   <>
                     {' '}
-                    It runs through <span className="text-fg">{route.join(' → ')}</span>.
+                    Route: <span className="text-fg">{route.join(' → ')}</span>.
                   </>
                 )}
               </p>
-              {bottleneck && (
-                <button
-                  type="button"
-                  onClick={() => usePlaybackStore.getState().selectStep(bottleneck.id)}
-                  className="cursor-pointer rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-left text-xs text-fg focus-ring hover:bg-accent/15"
-                >
-                  <span className="text-muted">Biggest bottleneck: </span>
-                  <span className="font-mono">{stepTitle(bottleneck)}</span>{' '}
-                  <span className="text-muted tabular-nums">
-                    {formatDuration(bottleneck.durationMs)}
-                  </span>
-                </button>
-              )}
             </div>
           </motion.div>
         )}

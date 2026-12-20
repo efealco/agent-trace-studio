@@ -23,7 +23,8 @@ function Outline({
   if (!p) return null
   const x1 = scale.x(step.startMs)
   const w = Math.max(10, scale.x(stepEndMs(step)) - x1)
-  const cx = step.durationMs === 0 || w <= 10 ? x1 + Math.max(0, scale.x(stepEndMs(step)) - x1) / 2 : 0
+  const cx =
+    step.durationMs === 0 || w <= 10 ? x1 + Math.max(0, scale.x(stepEndMs(step)) - x1) / 2 : 0
   const isPoint = step.durationMs === 0 || scale.x(stepEndMs(step)) - x1 < 3
   const pad = variant === 'selected' ? 3 : 2
   return (
@@ -99,8 +100,16 @@ export function Axis({
 }) {
   const step = niceTickStep(scale.window.end - scale.window.start, scale.width)
   const minor = step / 5
-  const ticks = ticksBetween(Math.max(0, scale.window.start), Math.min(durationMs * 1.02, scale.window.end), step)
-  const minors = ticksBetween(Math.max(0, scale.window.start), Math.min(durationMs * 1.02, scale.window.end), minor)
+  const ticks = ticksBetween(
+    Math.max(0, scale.window.start),
+    Math.min(durationMs * 1.02, scale.window.end),
+    step,
+  )
+  const minors = ticksBetween(
+    Math.max(0, scale.window.start),
+    Math.min(durationMs * 1.02, scale.window.end),
+    minor,
+  )
   const dragging = useRef(false)
 
   const seekFrom = (e: ReactPointerEvent<SVGSVGElement>) => {
@@ -126,17 +135,19 @@ export function Axis({
     >
       <rect width={scale.width} height={32} fill="transparent" />
       {minors.map((t) => (
-        <line key={`m${t}`} x1={scale.x(t)} x2={scale.x(t)} y1={27} y2={32} stroke="var(--line-strong)" />
+        <line
+          key={`m${t}`}
+          x1={scale.x(t)}
+          x2={scale.x(t)}
+          y1={27}
+          y2={32}
+          stroke="var(--line-strong)"
+        />
       ))}
       {ticks.map((t) => (
         <g key={t} transform={`translate(${scale.x(t)},0)`}>
           <line y1={20} y2={32} stroke="var(--subtle)" strokeOpacity={0.7} />
-          <text
-            x={4}
-            y={14}
-            className="font-mono text-[10.5px] tabular-nums"
-            fill="var(--subtle)"
-          >
+          <text x={4} y={14} className="font-mono text-[10.5px] tabular-nums" fill="var(--subtle)">
             {formatTick(t, step)}
           </text>
         </g>

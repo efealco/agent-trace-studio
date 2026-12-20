@@ -61,11 +61,23 @@ export function StackedBars({
               >
                 <rect x={0} y={y} width={width} height={ROW_H} fill="transparent" />
                 {r.dot && <circle cx={5} cy={y + 12} r={3.5} fill={r.dot} />}
-                <text x={r.dot ? 14 : 0} y={y + 12} dominantBaseline="central" className="text-[12px] font-medium" fill="var(--fg)">
+                <text
+                  x={r.dot ? 14 : 0}
+                  y={y + 12}
+                  dominantBaseline="central"
+                  className="text-[12px] font-medium"
+                  fill="var(--fg)"
+                >
                   {r.label.length > 17 ? `${r.label.slice(0, 16)}…` : r.label}
                 </text>
                 {r.sublabel && (
-                  <text x={r.dot ? 14 : 0} y={y + 26} dominantBaseline="central" className="text-[10.5px]" fill="var(--subtle)">
+                  <text
+                    x={r.dot ? 14 : 0}
+                    y={y + 26}
+                    dominantBaseline="central"
+                    className="text-[10.5px]"
+                    fill="var(--subtle)"
+                  >
                     {r.sublabel}
                   </text>
                 )}

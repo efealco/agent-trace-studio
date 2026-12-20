@@ -17,7 +17,11 @@ export interface LineSeries {
 
 const M = { top: 10, right: 12, bottom: 22, left: 52 }
 
-function stepPath(points: readonly SeriesPoint[], x: (t: number) => number, y: (v: number) => number) {
+function stepPath(
+  points: readonly SeriesPoint[],
+  x: (t: number) => number,
+  y: (v: number) => number,
+) {
   if (points.length === 0) return ''
   let d = `M${x(points[0]!.t)},${y(points[0]!.v)}`
   for (let i = 1; i < points.length; i++) {
@@ -132,10 +136,19 @@ export function LineChart({
                 strokeDasharray={s.dashed ? '5 3' : undefined}
               />
             ))}
-            {playbackCursor && <Cursor x={x} y={y} innerH={innerH} series={series[0]} xMax={xMax} />}
+            {playbackCursor && (
+              <Cursor x={x} y={y} innerH={innerH} series={series[0]} xMax={xMax} />
+            )}
             {hoverT !== null && (
               <g className="pointer-events-none">
-                <line x1={x(hoverT)} x2={x(hoverT)} y1={0} y2={innerH} stroke="var(--fg)" strokeOpacity={0.35} />
+                <line
+                  x1={x(hoverT)}
+                  x2={x(hoverT)}
+                  y1={0}
+                  y2={innerH}
+                  stroke="var(--fg)"
+                  strokeOpacity={0.35}
+                />
                 {series.map((s) => (
                   <circle
                     key={s.id}
