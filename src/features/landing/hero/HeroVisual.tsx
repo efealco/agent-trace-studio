@@ -124,7 +124,7 @@ export default function HeroVisual({ className }: { className?: string }) {
           mode === '3d' ? 'opacity-0' : 'opacity-100',
         )}
       >
-        <div className="absolute inset-x-0 top-[2%] h-[52%] md:inset-y-0 md:top-0 md:right-[-6%] md:left-[34%] md:h-auto">
+        <div className="absolute inset-x-[-10%] top-[4%] h-[46%] [@media(min-aspect-ratio:23/20)]:inset-y-0 [@media(min-aspect-ratio:23/20)]:top-0 [@media(min-aspect-ratio:23/20)]:right-[-4%] [@media(min-aspect-ratio:23/20)]:left-[36%] [@media(min-aspect-ratio:23/20)]:h-auto">
           <HelixFallback layout={layout} palette={palette} />
         </div>
       </div>

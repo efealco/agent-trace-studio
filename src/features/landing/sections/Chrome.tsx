@@ -116,7 +116,7 @@ export function ClosingCta() {
           backend, no data leaves your browser.
         </p>
         <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
-          <PrimaryCta />
+          <PrimaryCta label="Explore the samples" />
           <GitHubCta />
         </div>
       </Reveal>
@@ -124,13 +124,13 @@ export function ClosingCta() {
   )
 }
 
-export function PrimaryCta() {
+export function PrimaryCta({ label = 'Open the studio' }: { label?: string }) {
   return (
     <Link
       to="/studio"
       className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent-gradient px-5 text-[15px] font-medium text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_10px_30px_-10px_rgb(176_82_245/0.7)] focus-ring transition hover:brightness-110 active:scale-[0.98]"
     >
-      Open the studio <ArrowRight className="size-4" aria-hidden />
+      {label} <ArrowRight className="size-4" aria-hidden />
     </Link>
   )
 }

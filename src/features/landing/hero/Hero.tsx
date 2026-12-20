@@ -19,7 +19,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[max(640px,min(100svh,980px))] items-end overflow-hidden pt-14 md:items-center"
+      className="relative isolate flex min-h-[max(640px,min(100svh,920px))] items-end overflow-hidden pt-14 [@media(min-aspect-ratio:23/20)]:items-center"
     >
       <div className="bg-grid absolute inset-0 -z-20 opacity-60" aria-hidden />
       <Suspense fallback={null}>
@@ -27,7 +27,7 @@ export function Hero() {
       </Suspense>
       {/* Legibility scrims: left on wide screens, bottom on narrow ones. */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--bg)_30%,transparent_70%)] md:bg-[linear-gradient(to_right,color-mix(in_oklch,var(--bg)_88%,transparent)_18%,transparent_58%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--bg)_30%,transparent_70%)] [@media(min-aspect-ratio:23/20)]:bg-[linear-gradient(to_right,color-mix(in_oklch,var(--bg)_88%,transparent)_18%,transparent_58%)]"
         aria-hidden
       />
       <div
@@ -35,7 +35,7 @@ export function Hero() {
         aria-hidden
       />
 
-      <div className="mx-auto w-full max-w-6xl px-5 pt-10 pb-14 md:py-24">
+      <div className="mx-auto w-full max-w-6xl px-5 pt-10 pb-14 [@media(min-aspect-ratio:23/20)]:py-24">
         <div className="max-w-xl">
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -73,7 +73,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-12 max-w-md"
+            className="mt-12 hidden max-w-md sm:block"
           >
             <figcaption className="text-xs leading-relaxed text-subtle">
               The helix is the <span className="text-muted">multi-agent launch review</span> sample,

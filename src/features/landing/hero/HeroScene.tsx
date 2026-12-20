@@ -194,13 +194,13 @@ function updateFrame(rt: FrameRuntime, state: RootState, delta: number, x: Frame
   const { width, height } = state.viewport
   const wide = width / height > 1.15
   const scale = wide
-    ? Math.min((width * 0.78) / layout.length, 0.9)
-    : (width * 1.35) / layout.length
+    ? Math.min((width * 0.56) / layout.length, 0.8)
+    : Math.min(width * 1.15, height * 0.72) / layout.length
   const scroll = Math.min(1.5, window.scrollY / Math.max(1, window.innerHeight))
   o.scale.setScalar(scale)
   o.position.x = wide ? width * 0.17 : 0
-  o.position.y = (wide ? -height * 0.02 : height * 0.12) + scroll * height * 0.25
-  o.rotation.z = wide ? TILT : TILT + 0.55
+  o.position.y = (wide ? -height * 0.02 : height * 0.25) + scroll * height * 0.25
+  o.rotation.z = wide ? TILT : TILT + 0.12
   inn.rotation.x = SPIN + rt.clock * 0.12 + scroll * 0.8
   // Gentle pointer parallax.
   const cam = state.camera
@@ -306,7 +306,7 @@ function Helix({ layout, palette, light }: Pick<HeroSceneProps, 'layout' | 'pale
 
   const materials = useMemo(
     () => ({
-      particles: makeMaterial({ trail: 0.035, dim: 0.09, flash: 1.6, sharp: 1.6 }),
+      particles: makeMaterial({ trail: 0.035, dim: 0.2, flash: 1.6, sharp: 1.6 }),
       halos: makeMaterial({ trail: 0.02, dim: 0.0, flash: 2.2, sharp: 2.4 }),
       heads: makeMaterial({ trail: 1, dim: 1, flash: 0, sharp: 2 }),
     }),

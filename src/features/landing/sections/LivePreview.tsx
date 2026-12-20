@@ -91,8 +91,8 @@ export function LivePreview({ traces }: { traces: Trace[] }) {
       id="preview"
       className="scroll-mt-20 px-5 py-24 sm:py-32"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <Reveal>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <Reveal className="min-w-0">
           <p className="font-mono text-xs font-medium tracking-[0.18em] text-accent uppercase">
             Live preview
           </p>
@@ -126,7 +126,7 @@ export function LivePreview({ traces }: { traces: Trace[] }) {
           </Link>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="min-w-0">
           <div
             ref={rootRef}
             className="relative overflow-hidden rounded-2xl border border-line-strong bg-bg-elevated/80 shadow-elevated backdrop-blur-xl"
@@ -306,7 +306,7 @@ export function LivePreview({ traces }: { traces: Trace[] }) {
                   className="relative h-8 w-full cursor-pointer appearance-none bg-transparent focus-ring [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-fg [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-fg [&::-webkit-slider-thumb]:shadow-[0_0_0_4px_color-mix(in_oklch,var(--accent)_35%,transparent)]"
                 />
               </div>
-              <span className="w-24 shrink-0 text-right font-mono text-[11px] text-subtle tabular-nums">
+              <span className="hidden shrink-0 text-right font-mono text-[11px] whitespace-nowrap text-subtle tabular-nums sm:block">
                 {formatClock(timeMs)} / {formatClock(timeline.durationMs)}
               </span>
             </div>

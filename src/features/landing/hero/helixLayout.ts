@@ -89,7 +89,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 export function buildHelixLayout(trace: Trace, opts: HelixOptions = {}): HelixLayout {
   const length = opts.length ?? 16
   const R = opts.radius ?? 1.25
-  const turns = opts.turns ?? 2.6
+  const turns = opts.turns ?? 4
   const density = opts.density ?? 1
   const steps = [...trace.steps].sort((a, b) => a.startMs - b.startMs)
   const duration = Math.max(1, ...steps.map(stepEndMs))
@@ -123,8 +123,8 @@ export function buildHelixLayout(trace: Trace, opts: HelixOptions = {}): HelixLa
     const tc = norm(call?.startMs ?? start.startMs)
     const tr = norm(result?.startMs ?? Math.max(...own.map(stepEndMs)))
     const phi = Math.PI / 2 + (Math.PI * 2 * i) / Math.max(1, subStarts.length)
-    const D = R * 2.25
-    const r = R * 0.34
+    const D = R * 2.5
+    const r = R * 0.5
     const cu: Vec3 = [0, Math.cos(phi), Math.sin(phi)]
     const cv: Vec3 = [0, -Math.sin(phi), Math.cos(phi)]
     const span = Math.max(1e-4, tr - tc)
@@ -135,7 +135,7 @@ export function buildHelixLayout(trace: Trace, opts: HelixOptions = {}): HelixLa
       const base = mainAt(t)
       const cy = lerp(base[1], D * cu[1], w)
       const cz = lerp(base[2], D * cu[2], w)
-      const th = phi + Math.PI * 2 * 11 * t
+      const th = phi + Math.PI * 2 * 14 * t
       const rr = r * w
       return [
         base[0],
