@@ -7,7 +7,18 @@ Every user turn, thought, tool call and result of a Claude tool-use loop, with t
 
 [**Live demo →**](https://efealco.github.io/agent-trace-studio/) · [Architecture](docs/ARCHITECTURE.md) · [Trace format](docs/TRACE_FORMAT.md)
 
+[![Agent Trace Studio landing page: a multi-agent sample trace rendered as a glowing 3D helix next to the headline "Replay every step your agent takes."](docs/hero.png)](https://efealco.github.io/agent-trace-studio/)
+
+![Demo: the studio replaying the multi-agent sample at 4×, steps streaming into the list while totals tick up](docs/demo.gif)
+
+<sub>The landing hero is a live three.js scene of a bundled sample trace: each node is a step, tool calls arc out and back, subagents spiral off and merge.</sub>
+
+<details>
+<summary>Studio screenshot</summary>
+
 ![Agent Trace Studio: a multi-agent run mid-playback, with the step list, inspector and playback bar](docs/screenshot.png)
+
+</details>
 
 </div>
 
