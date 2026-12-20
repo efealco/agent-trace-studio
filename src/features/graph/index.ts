@@ -8,6 +8,5 @@ export const graphView = defineView({
   label: 'Graph',
   icon: Network,
   description: 'See the run as a live node graph',
-  badge: 'Soon',
   component: lazy(() => import('./GraphView')),
 })
