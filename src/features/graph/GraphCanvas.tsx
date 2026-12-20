@@ -30,6 +30,7 @@ import {
 import { LaneNode, RegionNode, StepNode, type GraphFlowNode } from './nodes'
 import { shortModel } from './format'
 
+const easeOutCubic = (t: number) => 1 - (1 - t) ** 3
 const nodeTypes = { step: StepNode, region: RegionNode, lane: LaneNode }
 const edgeTypes = { trace: TraceEdge }
 const MIN_ZOOM = 0.08
@@ -82,7 +83,9 @@ export function GraphCanvas({ timeline }: GraphCanvasProps) {
       const n = id ? layout.nodeById.get(id) : undefined
       if (!n) return
       const next = revealViewport(n, rf.getViewport(), size(), layout.height, force)
-      if (next) void rf.setViewport(next, { duration })
+      // Linear interpolation: the default "fly-to" curve zooms out mid-flight, and
+      // interrupting it (every step while playing) would ratchet the zoom down.
+      if (next) void rf.setViewport(next, { duration, interpolate: 'linear', ease: easeOutCubic })
     },
     [layout, rf, size, duration],
   )
