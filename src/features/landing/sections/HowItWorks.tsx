@@ -100,7 +100,7 @@ export function HowItWorks() {
         id="how-title"
         eyebrow="How it works"
         title="From raw transcript to replay in three layers"
-        description="Plain TypeScript at the core, React at the edges. Nothing leaves the browser."
+        description="Plain TypeScript at the core, React at the edges. It all runs in your browser; only live runs with your own key call the Anthropic API."
       />
       <ol className="mx-auto mt-14 flex max-w-6xl flex-col items-stretch gap-4 lg:flex-row lg:items-stretch">
         {STEPS.map((s, i) => (
