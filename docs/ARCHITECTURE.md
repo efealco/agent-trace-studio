@@ -1,7 +1,8 @@
 # Architecture
 
 Agent Trace Studio is a static React 19 + TypeScript single-page app. Everything runs in the
-browser: there is no server and no API key is ever bundled. This document is written for the
+browser: there is no server and no API key is ever bundled. The only external call is a live run
+with the visitor's own key, sent directly to `api.anthropic.com`. This document is written for the
 engineers building feature views **in parallel**: read "Rules" and "Folder ownership" first.
 
 ```
@@ -22,8 +23,8 @@ src/
 └── features/                one folder per feature (see ownership)
     ├── list/                Steps view (default), implemented
     ├── inspector/           right-hand step inspector, implemented
-    ├── graph/  timeline/  analytics/  compare/  live/   placeholders ("coming soon")
-    └── landing/             "/" route, placeholder
+    ├── graph/  timeline/  analytics/  compare/  live/   studio views, implemented
+    └── landing/             "/" route, implemented
 ```
 
 Routing: `BrowserRouter` with `basename = import.meta.env.BASE_URL`. Routes are `/` (landing)
@@ -51,7 +52,7 @@ fallback. Deploy base comes from `VITE_BASE` (`/agent-trace-studio/` in CI).
 2. Need a shared change (new token, store field, primitive, core helper)? Write it up in
    `docs/SHARED_CHANGES.md`, and work around it locally (a private helper in your folder).
 3. Your view's `index.ts` already exports a `ViewDefinition`; keep its `id` and export name.
-   Replace the placeholder component; keep the default export.
+   Keep the view component as the default export.
 4. Read state through the stores below; never mutate a `Trace` object. Use
    `useTraceLibrary.getState().addTrace()` to add a new trace (e.g. Live runs).
 5. Use the design primitives and step-kind colors so the studio reads as one product.
@@ -64,7 +65,7 @@ reducedMotion="user">`; for canvas/WebGL check `useReducedMotion()` from `motion
 
 ## Registering a view
 
-Already done for every planned feature. For reference:
+Already done for every current view. For reference:
 
 ```ts
 // src/features/graph/index.ts
@@ -77,7 +78,6 @@ export const graphView = defineView({
   label: 'Graph',
   icon: Network,
   description: 'See the run as a live node graph', // command palette hint
-  badge: 'Soon', // remove when your view ships
   component: lazy(() => import('./GraphView')), // own chunk
 })
 ```
